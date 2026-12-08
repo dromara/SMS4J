@@ -18,14 +18,14 @@ public class ChuangLanConfig extends BaseConfig {
     /**
      * 基础路径
      */
-    private String baseUrl = Constant.HTTPS_PREFIX + "smssh1.253.com/msg";
+    private String baseUrl = Constant.HTTPS_PREFIX + "smssh.253.com/msg";
 
     /**
      * 短信发送路径
-     * 普通短信发送 /v1/send/json 此接口支持单发、群发短信
-     * 变量短信发送 /variable/json 单号码对应单内容批量下发
+     * 模板 Id 发送方式 /sms/v2/tpl/send，支持单发、群发及模板变量
+     * 接口文档：https://doc.chuanglan.com/document/HAQYSZKH9HT5Z50L
      */
-    private String msgUrl = "/variable/json";
+    private String msgUrl = "/sms/v2/tpl/send";
 
     @Override
     public String getSupplier() {

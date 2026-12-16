@@ -91,18 +91,29 @@ public class BaiduUtils {
     public static Map<String, String> buildHeaders(BaiduConfig config, String clientToken) {
         // 创建前缀字符串
         String authStringPrefix = authStringPrefix(config.getAccessKeyId());
-        // 生成派生密钥
-        String signingKey = sha256Hex(config.getAccessKeySecret(), authStringPrefix(config.getAccessKeyId()));
+        // 生成派生密钥（复用同一前缀，避免两次生成的时间戳在秒切换时不一致导致偶发签名失败）
+        String signingKey = sha256Hex(config.getAccessKeySecret(), authStringPrefix);
+        // BCE 签名规范要求 Host 头与规范请求使用裸域名，请求 URL 仍使用配置中的完整地址（保持 HTTPS）
+        String host = bareHost(config.getHost());
         // 生成签名摘要及认证字符串
-        String signature = sha256Hex(signingKey, canonicalRequest(config.getHost(), config.getAction(), clientToken));
-        // 认证字符串
-        String authorization = authStringPrefix + "/" + "/" + signature;
+        String signature = sha256Hex(signingKey, canonicalRequest(host, config.getAction(), clientToken));
+        // 认证字符串，signedHeaders 必须列出参与签名的请求头（host）
+        String authorization = authStringPrefix + "/host/" + signature;
 
         Map<String, String> headers = new HashMap<>(2);
         headers.put(Constant.AUTHORIZATION, authorization);
-        headers.put("host", config.getHost());
+        headers.put("host", host);
         headers.put("x-bce-date", SmsDateUtils.utcGmt(new Date()));
         return headers;
+    }
+
+    /**
+     * 提取裸域名：去掉 http(s):// 前缀与路径部分
+     * @param host 配置的请求地址（可带协议前缀）
+     * @return 裸域名
+     */
+    private static String bareHost(String host) {
+        return host.replaceFirst("^https?://", "").replaceAll("/.*$", "");
     }
 
     /**

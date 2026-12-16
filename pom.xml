@@ -314,7 +314,8 @@
             <plugin>
                 <groupId>org.sonatype.central</groupId>
                 <artifactId>central-publishing-maven-plugin</artifactId>
-                <version>0.6.0</version>
+                <!-- 0.11.1 支持 Maven 3.9.X。0.12.0 开始必须使用 Maven 3.10.X -->
+                <version>0.11.1</version>
                 <extensions>true</extensions>
                 <configuration>
                     <publishingServerId>ossrh</publishingServerId>
@@ -322,6 +323,8 @@
                     <autoPublish>true</autoPublish>
                     <!-- 等待发布 -->
                     <waitUntil>published</waitUntil>
+                    <!-- 发布时仅生成 MD5, SHA1，SHA256和SHA512将不会生成，以中央仓库每次发布文件数量 -->
+                    <checksums>required</checksums>
                 </configuration>
             </plugin>
         </plugins>

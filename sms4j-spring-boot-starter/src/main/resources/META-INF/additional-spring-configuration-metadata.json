@@ -1,0 +1,68 @@
+{
+  "properties": [
+    {
+      "name": "sms.blends",
+      "type": "java.util.Map<java.lang.String,java.util.Map<java.lang.String,java.lang.Object>>",
+      "sourceType": "org.dromara.sms4j.starter.config.SupplierConfig",
+      "sourceMethod": "blends()",
+      "description": "短信厂商多账号配置。key 为自定义的 configId（如 ali、tx），value 为该账号对应的厂商配置项，各厂商配置项详见官方文档厂商标识介绍部分。"
+    },
+    {
+      "name": "sms.blends.*.supplier",
+      "type": "java.lang.String",
+      "description": "厂商标识，标定此配置对应的厂商；不填时默认使用 blends 的 key 作为厂商标识进行匹配。"
+    },
+    {
+      "name": "sms.blends.*.factory",
+      "type": "java.lang.String",
+      "description": "自定义厂商工厂类的全限定名（继承 BaseProviderFactory），用于接入框架未内置的厂商。"
+    },
+    {
+      "name": "sms.blends.*.proxy.enable",
+      "type": "java.lang.Boolean",
+      "description": "是否启用代理，默认不启用。"
+    },
+    {
+      "name": "sms.blends.*.proxy.host",
+      "type": "java.lang.String",
+      "description": "代理服务器地址。"
+    },
+    {
+      "name": "sms.blends.*.proxy.port",
+      "type": "java.lang.Integer",
+      "description": "代理服务器端口。"
+    }
+  ],
+  "hints": [
+    {
+      "name": "sms.blends.*.supplier",
+      "values": [
+        {"value": "alibaba", "description": "阿里云"},
+        {"value": "tencent", "description": "腾讯云"},
+        {"value": "huawei", "description": "华为云"},
+        {"value": "baidu", "description": "百度云"},
+        {"value": "jdcloud", "description": "京东云"},
+        {"value": "ctyun", "description": "天翼云"},
+        {"value": "cloopen", "description": "容联云"},
+        {"value": "emay", "description": "亿美软通"},
+        {"value": "netease", "description": "网易云"},
+        {"value": "unisms", "description": "合一"},
+        {"value": "yunpian", "description": "云片"},
+        {"value": "zhutong", "description": "助通"},
+        {"value": "lianlu", "description": "联麓"},
+        {"value": "dingzhong", "description": "鼎众"},
+        {"value": "qiniu", "description": "七牛云"},
+        {"value": "chuanglan", "description": "创蓝"},
+        {"value": "jiguang", "description": "极光"},
+        {"value": "buding_v2", "description": "布丁云V2"},
+        {"value": "mas", "description": "中国移动云MAS"},
+        {"value": "luosimao", "description": "螺丝帽"},
+        {"value": "mysubmail", "description": "SUBMAIL"},
+        {"value": "danmi", "description": "danmi"},
+        {"value": "yixintong", "description": "联通一信通"},
+        {"value": "montnets", "description": "梦网"},
+        {"value": "huyi", "description": "互亿无线"}
+      ]
+    }
+  ]
+}

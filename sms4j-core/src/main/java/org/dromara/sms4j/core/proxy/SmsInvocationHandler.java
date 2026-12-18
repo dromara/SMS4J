@@ -43,10 +43,14 @@ public class SmsInvocationHandler implements InvocationHandler {
 
     /**
      * 前置执行器
+     * 执行器返回 null 时保留上一阶段的参数，避免用默认返回值覆盖调用参数。
      * */
     public Object[] doPreProcess(Object o, Method method, Object[] objects) {
         for (SmsProcessor processor : SmsProxyFactory.getProcessors()) {
-            objects = processor.preProcessor(method, o, objects);
+            Object[] processedObjects = processor.preProcessor(method, o, objects);
+            if (processedObjects != null) {
+                objects = processedObjects;
+            }
         }
         return objects;
     }

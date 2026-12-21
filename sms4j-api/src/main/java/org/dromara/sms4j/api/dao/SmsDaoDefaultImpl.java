@@ -30,9 +30,9 @@ public class SmsDaoDefaultImpl implements SmsDao {
     private static final ConcurrentHashMap<String, DataWrapper> DATA_MAP = new ConcurrentHashMap<>();
 
     /**
-     * 缓存时间（单位：毫秒，默认 24 小时）
+     * 缓存时间（单位：秒，默认 24 小时）
      */
-    private static final long DEFAULT_CACHE_TIME = 24 * 60 * 60 * 1000L;
+    private static final long DEFAULT_CACHE_TIME = 24 * 60 * 60L;
 
     /**
      * 定时器执行频率（单位：毫秒，默认 30 秒）
@@ -59,6 +59,13 @@ public class SmsDaoDefaultImpl implements SmsDao {
         return INSTANCE;
     }
 
+    /**
+     * 存储缓存数据
+     *
+     * @param key       键
+     * @param value     值
+     * @param cacheTime 缓存时间，单位秒
+     */
     @Override
     public void set(String key, Object value, long cacheTime) {
         cacheTime = cacheTime * 1000L;
@@ -71,6 +78,12 @@ public class SmsDaoDefaultImpl implements SmsDao {
         }
     }
 
+    /**
+     * 存储缓存数据，使用默认缓存时间
+     *
+     * @param key   键
+     * @param value 值
+     */
     @Override
     public void set(String key, Object value) {
         this.set(key, value, DEFAULT_CACHE_TIME);

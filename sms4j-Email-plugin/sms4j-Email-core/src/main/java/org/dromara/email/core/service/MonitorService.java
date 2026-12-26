@@ -20,6 +20,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.Locale;
 import java.util.Properties;
 import java.util.Timer;
 import java.util.TimerTask;
@@ -77,7 +78,7 @@ public class MonitorService{
                     Multipart mp = (Multipart) message.getContent();
                     for (int i = 0; i < mp.getCount();i++){
                         BodyPart bodyPart = mp.getBodyPart(i);
-                        String contentType = bodyPart.getContentType().toLowerCase();
+                        String contentType = bodyPart.getContentType().toLowerCase(Locale.ROOT);
                         if (contentType.startsWith("text/plain")) {
                             // 纯文本内容
                             monitorMessage.setText(bodyPart.getContent().toString());
